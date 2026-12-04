@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hello World Vue</title>
   <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 </head>
+
 <body>
   <div id="app"></div>
 
@@ -18,19 +20,54 @@
           <button @click="somar">Somar</button>
           <button @click="subtrair">Subtrair</button>
         </p>
+
+        <!-- v-model: two-way data binding -->
         <div>
-          <input type="text" v-model="meuTexto">
+          <input type="text" v-model="meuTexto" placeholder="Digite algo aqui">
         </div>
         <h2>{{ meuTexto }}</h2>
-        <div v-if="meuTexto == 'Pavam'">
+
+        <!-- v-show: alterna a exibição da imagem conforme o texto -->
+        <div v-show="meuTexto == 'Pavão'">
           <img src="pavao.jpeg" alt="Foto" width="140">
+        </div>
+
+        <div v-show="meuTexto == 'Matheus'">
+        <img src="Matheus.jpeg" alt="Foto do Matheus" width="140">
+        </div>
+
+        <!-- v-bind (forma abreviada ":") + data-binding -->
+        <div>
+          <input type="url" v-model="meuLink" placeholder="Informe uma URL">
+        </div>
+        <p>
+          <a :href="meuLink" target="_blank">{{ meuLink }}</a>
+        </p>
+
+        <!-- v-for com índice: (value, key) -->
+        <div>
+          <h3>Linguagens</h3>
+          <ul>
+            <li v-for="(value, key) in linguagens" :key="key">
+              [{{ key }}] - {{ value.nome }} (<i>{{ value.tipo }}</i>)
+            </li>
+          </ul>
         </div>
       `,
       data() {
         return {
           mensagem: 'Hello World Vue!',
           count: 0,
-          meuTexto: 'Pavam'
+          meuTexto: 'Pavão',
+          meuLink: null,
+          linguagens: [
+            { nome: 'HTML', tipo: 'front-end' },
+            { nome: 'CSS', tipo: 'front-end' },
+            { nome: 'JavaScript', tipo: 'front-end' },
+            { nome: 'JavaScript', tipo: 'back-end' },
+            { nome: 'PHP', tipo: 'back-end' },
+            { nome: 'Python', tipo: 'back-end' }
+          ]
         }
       },
       methods: {
@@ -46,4 +83,5 @@
     Vue.createApp(helloVue).mount('#app')
   </script>
 </body>
+
 </html>
